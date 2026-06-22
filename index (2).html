@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blood Bank Management System</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+        text-align: center;
+        color: #c0392b;
+    }
+
+    form {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    input, select, button {
+        padding: 10px;
+        font-size: 16px;
+    }
+
+    button {
+        grid-column: span 2;
+        background: #c0392b;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #a93226;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    table, th, td {
+        border: 1px solid #ddd;
+    }
+
+    th {
+        background: #c0392b;
+        color: white;
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: center;
+    }
+
+    .delete-btn {
+        background: red;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Blood Bank Management System</h1>
+
+    <form id="donorForm">
+        <input type="text" id="name" placeholder="Donor Name" required>
+
+        <input type="number" id="age" placeholder="Age" required>
+
+        <input type="text" id="phone" placeholder="Phone Number" required>
+
+        <select id="bloodGroup" required>
+            <option value="">Select Blood Group</option>
+            <option>A+</option>
+            <option>A-</option>
+            <option>B+</option>
+            <option>B-</option>
+            <option>AB+</option>
+            <option>AB-</option>
+            <option>O+</option>
+            <option>O-</option>
+        </select>
+
+        <button type="submit">Add Donor</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Phone</th>
+                <th>Blood Group</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="donorTable"></tbody>
+    </table>
+</div>
+
+<script>
+const donorForm = document.getElementById("donorForm");
+const donorTable = document.getElementById("donorTable");
+
+donorForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const age = document.getElementById("age").value;
+    const phone = document.getElementById("phone").value;
+    const bloodGroup = document.getElementById("bloodGroup").value;
+
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+        <td>${name}</td>
+        <td>${age}</td>
+        <td>${phone}</td>
+        <td>${bloodGroup}</td>
+        <td>
+            <button class="delete-btn" onclick="deleteRow(this)">
+                Delete
+            </button>
+        </td>
+    `;
+
+    donorTable.appendChild(row);
+
+    donorForm.reset();
+});
+
+function deleteRow(button) {
+    button.parentElement.parentElement.remove();
+}
+</script>
+
+</body>
+</html>
